@@ -1,0 +1,20 @@
+- name: Запуск сервисов corosync pveproxy spiceproxy pvestatd pve-cluster 
+  hosts: all
+  become: true
+
+  vars:
+    proxmox_services:
+      - proxysql-crm
+      - proxysql-dnm
+
+  tasks:
+
+    - name: Перезагрузить systemd daemon
+      ansible.builtin.systemd:
+        daemon_reload: yes
+
+    - name: Запуск сервисов proxysql-crm/proxysql-dnm...
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        state: started
+      loop: "{{ proxmox_services }}"
