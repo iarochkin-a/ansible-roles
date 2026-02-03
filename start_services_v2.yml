@@ -3,9 +3,9 @@
   become: true
 
   vars:
-    proxmox_services:
-      - proxysql-crm
-      - proxysql-dnm
+    proxysql_services:
+      - proxysql-new-gr-crm
+      - proxysql-new-gr-dnm
 
   tasks:
 
@@ -13,8 +13,14 @@
       ansible.builtin.systemd:
         daemon_reload: yes
 
-    - name: Запуск сервисов proxysql-crm/proxysql-dnm...
+    - name: Запуск сервисов proxysql-new-gr-crm/proxysql-new-gr-dnm...
       ansible.builtin.systemd:
         name: "{{ item }}"
         state: started
-      loop: "{{ proxmox_services }}"
+      loop: "{{ proxysql_services }}"
+
+    - name: Автозапуск сервисов proxysql-new-gr-crm/proxysql-new-gr-dnm...
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        enabled: true
+      loop: "{{ proxysql_services }}"

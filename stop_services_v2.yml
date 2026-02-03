@@ -3,7 +3,7 @@
   become: true
 
   vars:
-    proxmox_services:
+    proxysql_sevices:
       - proxysql-crm
       - proxysql-dnm
 
@@ -17,4 +17,10 @@
       ansible.builtin.systemd:
         name: "{{ item }}"
         state: stopped
-      loop: "{{ proxmox_services }}"
+      loop: "{{ proxysql_sevices }}"
+
+    - name: Отключение автозагрузки сервисов proxysql-crm/proxysql-dnm...
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        enabled: false
+      loop: "{{ proxysql_sevices }}
