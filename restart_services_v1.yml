@@ -15,15 +15,21 @@
     - name: Перезагрузка systemd daemon...
       ansible.builtin.systemd:
         daemon_reload: yes
-
+      tags:
+        - always
+        - deamod-reload
     - name: Остановка сервисов...
       ansible.builtin.systemd:
         name: "{{ item }}"
         state: stopped
       loop: "{{ proxmox_services }}"
+      tags:
+        - stop
 
     - name: Запуск сервисов...
       ansible.builtin.systemd:
         name: "{{ item }}"
         state: started
       loop: "{{ proxmox_services }}"
+      tags:
+        - start
