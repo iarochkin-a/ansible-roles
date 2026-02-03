@@ -1,0 +1,29 @@
+- name: Перезагрузка сервисов corosync pveproxy spiceproxy pvestatd pve-cluster 
+  hosts: all
+  become: true
+
+  vars:
+    proxmox_services:
+      - corosync
+      - pveproxy
+      - spiceproxy
+      - pvestatd
+      - pve-cluster
+
+  tasks:
+
+    - name: Перезагрузка systemd daemon...
+      ansible.builtin.systemd:
+        daemon_reload: yes
+
+    - name: Остановка сервисов...
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        state: stopped
+      loop: "{{ proxmox_services }}"
+
+    - name: Запуск сервисов...
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        state: started
+      loop: "{{ proxmox_services }}"
